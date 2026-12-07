@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 07-12-26
+
+### Security
+
+- `ws` pinned to 8.23.1. Versions below 8.23.0 answer every ping with an automatic pong without a bound, which a peer can use to exhaust memory (GHSA-37g9-w4hg-h9qr, CVE-2026-140009).
+
+### Changed
+
+- Em dashes replaced with hyphens in the documentation, code comments and log lines.
+
 ## [1.5.0] - 15-11-26
 
 ### Changed
