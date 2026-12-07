@@ -1,5 +1,5 @@
 /**
- * all-commands.js — CLI integration test
+ * all-commands.js - CLI integration test
  *
  * Tests the public CLI surface in the order the CLI teaches:
  * inspect -> act -> verify

@@ -14,7 +14,7 @@ async function main() {
 
   // --- Enable debug mode to see cursor trail ---
   await page._send('dom.setDebug', { enabled: true });
-  console.log('Debug mode ON — cursor trail visible\n');
+  console.log('Debug mode ON - cursor trail visible\n');
 
   // --- Discover search selectors on the page ---
   console.log('\n--- Discovering input selectors ---');
@@ -76,7 +76,7 @@ async function main() {
   // --- Discover result selectors ---
   console.log('\n--- Discovering result selectors ---');
   const resultInfo = await page.evaluate(() => {
-    // Google wraps results in various containers — find the actual links
+    // Google wraps results in various containers - find the actual links
     const candidates = [
       'div#search a h3',          // standard result headings
       'div.g a h3',               // older layout

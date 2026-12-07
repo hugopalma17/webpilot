@@ -415,7 +415,7 @@ function onMessage(data) {
 
 function printEvent(msg) {
   if (!msg.event) return;
-  // HTTP response events gated behind .http toggle — compact format
+  // HTTP response events gated behind .http toggle - compact format
   if (msg.event === 'response') {
     if (!showHttp) return;
     const d = msg.data || {};
@@ -995,7 +995,7 @@ function spawnDaemon(addr, startOptions = {}) {
 
 function printBrowserCandidates(candidates) {
   for (let i = 0; i < candidates.length; i++) {
-    console.log(`  ${i + 1}. ${candidates[i].label} — ${candidates[i].path}`);
+    console.log(`  ${i + 1}. ${candidates[i].label} - ${candidates[i].path}`);
   }
 }
 

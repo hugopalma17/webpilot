@@ -1,7 +1,7 @@
 const { BridgeElement } = require('./element');
 
 
-// BridgeCursor — ghost-cursor compatible cursor (raw, robotic movement)
+// BridgeCursor - ghost-cursor compatible cursor (raw, robotic movement)
 
 
 class BridgeCursor {

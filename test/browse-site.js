@@ -10,7 +10,7 @@ function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-// Discover elements — returns { elements, cursor, viewport, scrollY }
+// Discover elements - returns { elements, cursor, viewport, scrollY }
 async function discoverElements(page, maxRetries = 3) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     await sleep(500);
@@ -18,7 +18,7 @@ async function discoverElements(page, maxRetries = 3) {
 
     if (result && result.elements && result.elements.length > 0) return result;
 
-    console.log(`  (attempt ${attempt}/${maxRetries}) — no elements found, reloading page...`);
+    console.log(`  (attempt ${attempt}/${maxRetries}) - no elements found, reloading page...`);
     await page.reload();
     await sleep(2000);
   }
@@ -50,7 +50,7 @@ function logElements(elements) {
   }
 }
 
-// Click an element — humanClick handles scroll if off-screen, retry on shift
+// Click an element - humanClick handles scroll if off-screen, retry on shift
 async function clickElement(page, el, maxRetries = 3) {
   const urlBefore = page.url();
 
@@ -73,7 +73,7 @@ async function clickElement(page, el, maxRetries = 3) {
       await sleep(1000);
       const urlAfter = page.url();
       if (el.type === 'link' && urlAfter === urlBefore) {
-        console.log(`  URL unchanged (${urlAfter}) — click may not have navigated, retrying...`);
+        console.log(`  URL unchanged (${urlAfter}) - click may not have navigated, retrying...`);
         await sleep(1000);
         continue;
       }
@@ -220,7 +220,7 @@ async function main() {
   }
 
   // --- Pause: keep browser open ---
-  console.log('\n=== PAUSED — browser stays open. Press Ctrl+C to exit. ===');
+  console.log('\n=== PAUSED - browser stays open. Press Ctrl+C to exit. ===');
   await page.screenshot({ path: 'dumps/browse_site.png' });
   console.log('Screenshot saved to dumps/browse_site.png');
 }

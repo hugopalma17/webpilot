@@ -54,7 +54,7 @@ async function connect() {
     token = cfg.token || "";
     if (cfg.port) port = cfg.port;
   } catch (e) {
-    console.log("[bridge] token.json unavailable — cannot authenticate to server");
+    console.log("[bridge] token.json unavailable - cannot authenticate to server");
   }
   ws = new WebSocket(`ws://127.0.0.1:${port}/?token=${encodeURIComponent(token)}`);
 
@@ -257,7 +257,7 @@ async function handleCommand(msg) {
       // Full page: scroll-capture-stitch (like GoFullPage/FireShot)
       return await captureFullPage(tabId, windowId);
     }
-    // Evaluate commands — try MAIN world first (for page JS globals), fall back to ISOLATED
+    // Evaluate commands - try MAIN world first (for page JS globals), fall back to ISOLATED
     case "dom.evaluate": {
       let mainErr = null;
       // Try MAIN world first if not explicitly requesting ISOLATED
@@ -268,12 +268,12 @@ async function handleCommand(msg) {
           // The script already ran (or its page unloaded); re-running it elsewhere would repeat side effects.
           if (err.navigatedAway || err.scriptRan) throw err;
           mainErr = err;
-          // MAIN world failed (likely CSP) — fall back to ISOLATED
+          // MAIN world failed (likely CSP) - fall back to ISOLATED
           console.log("[bridge] MAIN world evaluate failed, falling back to ISOLATED:", mainErr.message);
         }
       }
       
-      // ISOLATED world fallback — CSP-safe but limited to DOM access
+      // ISOLATED world fallback - CSP-safe but limited to DOM access
       try {
         const isolatedResult = await forwardToContentScript(tabId, "dom.evaluateIsolated", params);
         return { result: isolatedResult, warning: "Ran in isolated world (CSP restriction). Cannot access page JS globals." };
@@ -323,7 +323,7 @@ async function handleCommand(msg) {
       return { type: "value", value: ehResult.value };
     }
     case "dom.elementEvaluate": {
-      // Try content script first (CSP-safe) — element handle is already there
+      // Try content script first (CSP-safe) - element handle is already there
       try {
         return await forwardToContentScript(
           tabId,
@@ -362,7 +362,7 @@ async function handleCommand(msg) {
       lastCursorX = params.x;
       lastCursorY = params.y;
       return { saved: true };
-    // Human commands — forward to content script (it handles all timing + detection)
+    // Human commands - forward to content script (it handles all timing + detection)
     case "frames.list": {
       const frames = await chrome.webNavigation.getAllFrames({ tabId });
       return (frames || []).map(f => ({
@@ -377,7 +377,7 @@ async function handleCommand(msg) {
     case "human.clearInput":
       return forwardToContentScript(tabId, action, params);
     default:
-      // DOM commands — forward to content script
+      // DOM commands - forward to content script
       return forwardToContentScript(tabId, action, params);
   }
 }
@@ -565,7 +565,7 @@ async function executeInPage(tabId, fnString, args, markerId) {
   } catch (scriptErr) {
     if (scriptErr.navigatedAway) throw scriptErr;
     if (!SCRIPT_NOT_RUN.test(scriptErr.message)) throw scriptRanError(scriptErr.message);
-    // Inline script blocked or content script unreachable — try direct executeScript
+    // Inline script blocked or content script unreachable - try direct executeScript
   }
 
   // Strategy 2: chrome.scripting.executeScript in MAIN world (needs 'unsafe-eval' in page CSP)
@@ -778,7 +778,7 @@ async function ensureContentScript(tabId) {
       files: ["content-script.js"],
     });
   } catch {
-    // Already injected or chrome:// page — ignore
+    // Already injected or chrome:// page - ignore
   }
 }
 
@@ -836,7 +836,7 @@ function forwardToContentScript(tabId, action, params) {
       if (chrome.runtime.lastError) {
         const firstError = chrome.runtime.lastError.message;
         if (settleClosedChannel(firstError, resolve, reject)) return;
-        // Content script not loaded (or a read-only action lost its page) — inject and retry once
+        // Content script not loaded (or a read-only action lost its page) - inject and retry once
         await ensureContentScript(tabId);
         await new Promise((r) => setTimeout(r, 100));
         chrome.tabs.sendMessage(tabId, payload, opts, (retryResponse) => {
@@ -920,7 +920,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-// Cookie persistence — debounce changes, flush full jar to server
+// Cookie persistence - debounce changes, flush full jar to server
 let cookieFlushTimer = null;
 chrome.cookies.onChanged.addListener(() => {
   clearTimeout(cookieFlushTimer);

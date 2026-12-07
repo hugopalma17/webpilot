@@ -1,5 +1,5 @@
 
-// BridgeJSHandle — serialized JS result wrapper
+// BridgeJSHandle - serialized JS result wrapper
 
 
 class BridgeJSHandle {
@@ -39,7 +39,7 @@ class BridgeJSHandle {
 }
 
 
-// BridgeElement — DOM element wrapper with compatibility helpers
+// BridgeElement - DOM element wrapper with compatibility helpers
 
 
 class BridgeElement {

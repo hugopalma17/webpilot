@@ -6,9 +6,9 @@
  * which run the full human pipeline.
  *
  * Labels:
- *   DEMONSTRATES — raw approach does something a bot detector could catch /
+ *   DEMONSTRATES - raw approach does something a bot detector could catch /
  *                  a site owner could exploit.
- *   CONTRAST     — human.click / dom.click handles the case correctly.
+ *   CONTRAST     - human.click / dom.click handles the case correctly.
  *
  * Run with the test server already up:
  *   node test/server.js               (separate terminal)
@@ -215,7 +215,7 @@ async function main() {
   );
 
   // ── 5. Traps: raw dispatch fires on all ──────────────────
-  section("5 · TRAP ELEMENTS  —  RAW DISPATCH FIRES ON ALL");
+  section("5 · TRAP ELEMENTS  -  RAW DISPATCH FIRES ON ALL");
 
   const TRAPS = [
     { id: "trap-honeypot",   label: "honeypot class (ghost sr-only)"  },
@@ -244,7 +244,7 @@ async function main() {
   }
 
   // ── 6. Traps: human.click blocks all ─────────────────────
-  section("6 · TRAP ELEMENTS  —  human.click BLOCKS ALL");
+  section("6 · TRAP ELEMENTS  -  human.click BLOCKS ALL");
 
   await nav(page);
 
@@ -293,7 +293,7 @@ async function main() {
     const el = document.getElementById("trap-disappear");
     el.style.display = "block";
     el.addEventListener("click", () => { window.__trap_disappear_clicked++; });
-    el.click(); // synchronous — element not gone yet
+    el.click(); // synchronous - element not gone yet
     setTimeout(() => el.remove(), 50);
   });
   const rawDisappear = await page.evaluate(() => window.__trap_disappear_clicked);
@@ -303,7 +303,7 @@ async function main() {
   );
 
   // CONTRAST: human.click has a think-time delay of 200–500 ms.
-  // Element is removed after 50 ms — well inside the window — so the
+  // Element is removed after 50 ms - well inside the window - so the
   // "element-disappeared" check fires before the click is dispatched.
   await nav(page);
   await page.evaluate(() => {

@@ -372,7 +372,7 @@ function warnIfBootStepFailed(label, action, params, result) {
 }
 
 
-// Start — launch browser + WS server, return transport
+// Start - launch browser + WS server, return transport
 
 
 async function start(overrides = {}) {
@@ -469,7 +469,7 @@ async function start(overrides = {}) {
   }
   connected = true;
   const transport = first.transport;
-  log('INFO', 'Extension connected — ready for commands');
+  log('INFO', 'Extension connected - ready for commands');
 
   // Version check: compare running extension vs local manifest
   try {
@@ -514,7 +514,7 @@ async function start(overrides = {}) {
 }
 
 
-// startWithPage — convenience: start + create BridgePage on first tab
+// startWithPage - convenience: start + create BridgePage on first tab
 
 
 async function startWithPage(overrides = {}) {
@@ -536,7 +536,7 @@ async function startWithPage(overrides = {}) {
 }
 
 
-// connectToServer — connect to an already-running WS server as a client
+// connectToServer - connect to an already-running WS server as a client
 
 
 async function connectToServer(overrides = {}) {
@@ -604,7 +604,7 @@ async function connectToServer(overrides = {}) {
 }
 
 
-// Graceful shutdown helper — kills browser PID after delay
+// Graceful shutdown helper - kills browser PID after delay
 
 
 function killBrowserAndExit(browserProcess, server, code = 1) {

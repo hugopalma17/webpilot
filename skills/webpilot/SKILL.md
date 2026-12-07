@@ -43,7 +43,7 @@ xvfb-run -a webpilot start -d
 
 `webpilot start` prints a warning naming this fix when it cannot find any graphical session.
 
-### Step 1 — Verify CLI installed
+### Step 1 - Verify CLI installed
 
 ```bash
 webpilot --help
@@ -55,7 +55,7 @@ If the command is not found, install it first and retry:
 npm install -g h17-webpilot
 ```
 
-### Step 2 — Verify the config exists
+### Step 2 - Verify the config exists
 
 ```bash
 test -f ~/h17-webpilot/config.js || test -f ~/h17-webpilot/config.json && echo "config ok" || echo "config missing"
@@ -77,7 +77,7 @@ test -f ~/h17-webpilot/config.js || test -f ~/h17-webpilot/config.json && echo "
 
 After the user confirms, re-check Step 2 and proceed.
 
-### Step 3 — Start the runtime and WAIT for it to be ready
+### Step 3 - Start the runtime and WAIT for it to be ready
 
 Run this at the beginning of every session:
 
@@ -91,7 +91,7 @@ It is safe to run when Webpilot is already up: a runtime that is running, answer
 
 `-d` writes an append-only session log to `~/h17-webpilot/webpilot.log` (configurable via `framework.debug.sessionLogPath`). Always pass `-d` so the log exists if you need to debug later.
 
-### Step 4 — Verify the connection
+### Step 4 - Verify the connection
 
 ```bash
 webpilot -c .tabs
@@ -135,13 +135,13 @@ Do not skip the inspect step unless you already have fresh page state from the i
 
 Use these first:
 
-- `webpilot -c html` — read the current page DOM, title, and URL
-- `webpilot -c discover` — list interactive elements, their handles, and CSS selectors
-- `webpilot -c "q <selector>"` — query specific elements
-- `webpilot -c "wait <selector>"` — wait for a known state change
-- `webpilot -c ss` — screenshot; use when layout/visual rendering is the question, or to verify when DOM/URL state is ambiguous ("did that take?")
-- `webpilot -c dump` — one-shot capture of the **whole page** to `dump_<ts>/` (page.html + screenshot.png + cookies.json) for offline grep; best when a page is large or DOM-hostile
-- `webpilot -c .http go <url>` — also print the HTTP responses the page loads (method, status, URL); useful when the DOM fights back and the site has its own JSON API
+- `webpilot -c html` - read the current page DOM, title, and URL
+- `webpilot -c discover` - list interactive elements, their handles, and CSS selectors
+- `webpilot -c "q <selector>"` - query specific elements
+- `webpilot -c "wait <selector>"` - wait for a known state change
+- `webpilot -c ss` - screenshot; use when layout/visual rendering is the question, or to verify when DOM/URL state is ambiguous ("did that take?")
+- `webpilot -c dump` - one-shot capture of the **whole page** to `dump_<ts>/` (page.html + screenshot.png + cookies.json) for offline grep; best when a page is large or DOM-hostile
+- `webpilot -c .http go <url>` - also print the HTTP responses the page loads (method, status, URL); useful when the DOM fights back and the site has its own JSON API
 
 ## Act
 
@@ -150,22 +150,22 @@ Use the safest matching action:
 - `webpilot -c "click <selector|handleId>"`
 - `webpilot -c "type <selector|el_handle> <text>"`
 - `webpilot -c "clear <selector|el_handle>"`
-- `webpilot -c "key <name>"` — `Enter`, `Tab`, `Escape`, `Backspace`, `ArrowDown`, ... `Enter` in a form field submits the form like a real key press; the status line then says `submitted the form`, and the next page may still be loading, so `wait` for something on it
+- `webpilot -c "key <name>"` - `Enter`, `Tab`, `Escape`, `Backspace`, `ArrowDown`, ... `Enter` in a form field submits the form like a real key press; the status line then says `submitted the form`, and the next page may still be loading, so `wait` for something on it
 - `webpilot -c "sd [px] [selector]"`
 - `webpilot -c "su [px] [selector]"`
 - `webpilot -c "go <url>"`
-- `webpilot -c back` / `webpilot -c forward` — move through the tab's history
-- `webpilot -c .tabs`, then `webpilot -c ".tab <n>"` — switch to another tab (for example one a link opened); later commands act on it
-- `webpilot -c "cookies load ./cookies.json"` — when the task requires restoring an existing session
+- `webpilot -c back` / `webpilot -c forward` - move through the tab's history
+- `webpilot -c .tabs`, then `webpilot -c ".tab <n>"` - switch to another tab (for example one a link opened); later commands act on it
+- `webpilot -c "cookies load ./cookies.json"` - when the task requires restoring an existing session
 
-**`type` targets + chaining (v1.3.3+):** `type` takes a CSS **selector** (first char `#`/`.`/`[`, or contains `=`) **or** an `el_*` **handle** as its first token. Given either, `human.type` **chains the cursor-move + click + focus itself** — no preceding `click` needed:
+**`type` targets + chaining (v1.3.3+):** `type` takes a CSS **selector** (first char `#`/`.`/`[`, or contains `=`) **or** an `el_*` **handle** as its first token. Given either, `human.type` **chains the cursor-move + click + focus itself** - no preceding `click` needed:
 
 ```bash
-webpilot -c "type .search-input hello world"   # selector — chains click+focus+type
-webpilot -c "type el_42 hello world"            # handle (v1.3.3+) — same chain
+webpilot -c "type .search-input hello world"   # selector - chains click+focus+type
+webpilot -c "type el_42 hello world"            # handle (v1.3.3+) - same chain
 ```
 
-Caveats: a bare tag selector (`input.foo`, no leading `#`/`.`/`[`) is treated as **literal text**, not a selector — always lead with `#`/`.`/`[`. When that happens the status line says so: `OK: typed "input.foo hello" into the focused element (no target given ...)`. `type` **appends** to existing content; `clear` the field first for a fresh value.
+Caveats: a bare tag selector (`input.foo`, no leading `#`/`.`/`[`) is treated as **literal text**, not a selector - always lead with `#`/`.`/`[`. When that happens the status line says so: `OK: typed "input.foo hello" into the focused element (no target given ...)`. `type` **appends** to existing content; `clear` the field first for a fresh value.
 
 **`click` accepts both** handle IDs and CSS selectors. Always `discover` or `q` immediately before interacting so handles and selectors are fresh.
 
@@ -175,7 +175,7 @@ Caveats: a bare tag selector (`input.foo`, no leading `#`/`.`/`[`) is treated as
 
 After navigation or interaction, confirm the new state:
 
-- `webpilot -c "wait <selector>"` — waits up to 5 seconds; `wait <selector> 15000` waits longer (max 60000 ms)
+- `webpilot -c "wait <selector>"` - waits up to 5 seconds; `wait <selector> 15000` waits longer (max 60000 ms)
 - `webpilot -c url`
 - `webpilot -c title`
 - `webpilot -c html`

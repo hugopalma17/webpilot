@@ -6,7 +6,7 @@
 [![Node](https://img.shields.io/node/v/h17-webpilot)](https://www.npmjs.com/package/h17-webpilot)
 [![Publish](https://github.com/hugopalma17/webpilot/actions/workflows/npm-publish.yml/badge.svg)](https://github.com/hugopalma17/webpilot/actions/workflows/npm-publish.yml)
 
-**Webpilot drives a real browser — no CDP, no debugging port, nothing that announces itself as automation.**
+**Webpilot drives a real browser - no CDP, no debugging port, nothing that announces itself as automation.**
 
 It launches Chromium with a local extension runtime and exposes the live DOM over a loopback WebSocket, so a script or an LLM reads *structured elements* instead of page dumps or screenshots. It uses a real browser profile with real logged-in sessions, on your machine. Nothing transits a third party.
 
@@ -29,7 +29,7 @@ Webpilot sits in neither category.
 |---|---|---|---|
 | Control channel | Browser extension | CDP / WebDriver | CDP, remote |
 | Debugging port exposed | **No** | Yes | Yes |
-| Headless mode | **None — real browser only** | Optional | Usually |
+| Headless mode | **None - real browser only** | Optional | Usually |
 | Sessions | **Your real profile, already logged in** | Fresh profile, you script auth | Cloud profile, you inject auth |
 | Where data lives | **Your machine** | Your machine | Third party |
 | Agent-facing output | **Element handles + live DOM** | Varies | Varies |
@@ -37,7 +37,7 @@ Webpilot sits in neither category.
 
 ### When the cheap path fails
 
-Reach for `curl` or an HTTP fetch tool first — it costs a fraction as much, and most of the time it works. Webpilot is what you escalate to when it comes back with nothing usable.
+Reach for `curl` or an HTTP fetch tool first - it costs a fraction as much, and most of the time it works. Webpilot is what you escalate to when it comes back with nothing usable.
 
 | Symptom | Cause | What Webpilot does |
 |---|---|---|
@@ -82,7 +82,7 @@ Screenshots still exist as a fallback for when layout or visual rendering is the
 
 Webpilot cannot run headless. The extension runtime needs a real browser with a real display.
 
-That reads like a missing feature and is closer to a guarantee: there is no mode in which Webpilot looks like headless Chrome, because that mode does not exist. On a server, `xvfb-run` supplies a display and the browser is still a real browser — same binary, same extension, same fingerprint surface as a desktop session.
+That reads like a missing feature and is closer to a guarantee: there is no mode in which Webpilot looks like headless Chrome, because that mode does not exist. On a server, `xvfb-run` supplies a display and the browser is still a real browser - same binary, same extension, same fingerprint surface as a desktop session.
 
 ## Install
 
@@ -138,7 +138,7 @@ xvfb-run -a webpilot start -d
 webpilot -c "go https://example.com"
 ```
 
-Everything else behaves identically. This is the self-hosted path for CI, scrapers, and scheduled jobs — a real browser with a real extension, on your own box, with no per-session billing and no page content leaving the machine.
+Everything else behaves identically. This is the self-hosted path for CI, scrapers, and scheduled jobs - a real browser with a real extension, on your own box, with no per-session billing and no page content leaving the machine.
 
 ### Linux desktop display detection
 
@@ -157,9 +157,9 @@ webpilot -c "cookies load ./cookies.json"
 
 Use the same loop every time:
 
-1. **Inspect** — `discover`, `q`, `html`
-2. **Act** — `click`, `type`, `go`
-3. **Verify** — `wait`, `url`, `q`
+1. **Inspect** - `discover`, `q`, `html`
+2. **Act** - `click`, `type`, `go`
+3. **Verify** - `wait`, `url`, `q`
 
 Do not guess selectors when `discover` can tell you the real ones, and do not assume a click worked. A refused click ends with `ERROR: Did not click ...` and the reason (covered, invisible, a bot trap); that is a refusal to respect, not an obstacle to brute-force through.
 
@@ -200,7 +200,7 @@ A `[WARN]` line before it flags something that did not stop the command, such as
 | `key <name>` / `press <name>` | send a key; `Enter` in a form field submits the form like a real key press |
 | `sd [px] [selector]` / `su [px] [selector]` | scroll down / up |
 | `html` | read page HTML |
-| `ss` | screenshot — for when layout is the question, not structure |
+| `ss` | screenshot - for when layout is the question, not structure |
 | `cookies` | dump cookies |
 | `cookies load <file>` | load cookies from a JSON array file |
 | `frames` | list frames |
@@ -225,7 +225,7 @@ webpilot -c .http go https://example.com
 
 Everything after the target in `type` is typed as-is, including quote characters.
 
-`.http` toggles response-event printing. In the REPL it persists for that session; for one-shot commands prefix each invocation, since every `-c` call is its own client process. Most useful around navigation and page-load commands — it is also the cheapest way to read a site's own JSON API instead of scraping its DOM.
+`.http` toggles response-event printing. In the REPL it persists for that session; for one-shot commands prefix each invocation, since every `-c` call is its own client process. Most useful around navigation and page-load commands - it is also the cheapest way to read a site's own JSON API instead of scraping its DOM.
 
 Raw mode stays available:
 
@@ -260,7 +260,7 @@ const html = await page.read();
 | `type(...)` | `humanType(...)` |
 | `scroll(...)` | `humanScroll(...)` |
 | `clearInput(...)` | `humanClearInput(...)` |
-| `pressKey(key)` | — |
+| `pressKey(key)` | - |
 | `configure(config)` | `setConfig(config)` |
 
 ## WebSocket protocol
@@ -281,10 +281,10 @@ Full reference: [`protocol/PROTOCOL.md`](protocol/PROTOCOL.md)
 
 Loaded from `~/h17-webpilot/config.js` (or `config.json`). Override with `--config <path>`.
 
-- `framework` — runtime behavior, debug toggles, handle retention
-- `human` — cursor, click, typing, scroll, and avoid rules
+- `framework` - runtime behavior, debug toggles, handle retention
+- `human` - cursor, click, typing, scroll, and avoid rules
 
-The public package exposes a lot of knobs on purpose, and ships no strong profile. **These defaults do not represent human behavior** — typing is very fast, overshoot is off, jitter is off, drift is off. They exist to show what is configurable.
+The public package exposes a lot of knobs on purpose, and ships no strong profile. **These defaults do not represent human behavior** - typing is very fast, overshoot is off, jitter is off, drift is off. They exist to show what is configurable.
 
 ```javascript
 module.exports = {
@@ -349,10 +349,10 @@ Webpilot is a local tool. The browser, the WebSocket server, and the client all 
 
 Two behaviors that automated scanners sometimes flag are intentional and central to what the tool does:
 
-- **Script execution in the page.** `dom.evaluate` runs caller-supplied JavaScript in the page. That is the feature — driving a browser means running code in pages you navigate to. Execution only happens for commands sent over the authenticated local socket.
+- **Script execution in the page.** `dom.evaluate` runs caller-supplied JavaScript in the page. That is the feature - driving a browser means running code in pages you navigate to. Execution only happens for commands sent over the authenticated local socket.
 - **Cookies over the socket.** The `cookies` command reads browser cookies and returns them over the WebSocket. The endpoint is the local `127.0.0.1` server above, not a remote host. Nothing is sent off the machine. Cookie access exists so you can save and restore your own sessions.
 
-If you run an old version, upgrade — the token, loopback bind, and Origin rejection were added together. See [SECURITY.md](SECURITY.md) to report issues.
+If you run an old version, upgrade - the token, loopback bind, and Origin rejection were added together. See [SECURITY.md](SECURITY.md) to report issues.
 
 ## What Webpilot does not do
 
