@@ -11,7 +11,7 @@ function throwIfLoadFailed(result, url) {
   throw err;
 }
 
-// BridgePage — page wrapper over the WS protocol with legacy compatibility methods
+// BridgePage - page wrapper over the WS protocol with legacy compatibility methods
 
 class BridgePage {
   constructor(transport) {

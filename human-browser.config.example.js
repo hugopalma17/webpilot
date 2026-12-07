@@ -12,7 +12,7 @@ module.exports = {
   // Relative paths still resolve from your project root
   profile: "~/h17-webpilot/profile",
 
-  // WebSocket port — must match extension/service-worker.js WS_URL
+  // WebSocket port - must match extension/service-worker.js WS_URL
   port: 7331,
 
   // URL to open on launch
@@ -24,7 +24,7 @@ module.exports = {
   // Additional Chrome flags (array of strings)
   browserArgs: [],
 
-  // Connection timeout (ms) — how long to wait for extension handshake
+  // Connection timeout (ms) - how long to wait for extension handshake
   connectionTimeout: 120000,
 
   // Logging: 'silent' | 'error' | 'info' | 'debug'
@@ -45,7 +45,7 @@ module.exports = {
       cursor: true,
 
       // Open Chrome DevTools Protocol port for chrome://inspect
-      // Off by default — exposes a DevTools port and changes the runtime surface
+      // Off by default - exposes a DevTools port and changes the runtime surface
       // devtools: true,
 
       // Log raw WebSocket traffic to ~/h17-webpilot/webpilot.log by default
@@ -92,7 +92,7 @@ module.exports = {
       overshootBackSteps: 0,
     },
 
-    // Global avoid rules — elements matching these are never interacted with
+    // Global avoid rules - elements matching these are never interacted with
     avoid: {
       selectors: [], // CSS selectors: ['.cookie-banner', '.ad-overlay']
       classes: [], // Class names: ['honeypot', 'trap', 'sponsored']

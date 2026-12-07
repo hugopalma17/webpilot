@@ -83,7 +83,7 @@ function saveCursorPosition() {
   );
 }
 
-// Debug mode — defaults are configurable from framework config.
+// Debug mode - defaults are configurable from framework config.
 let debugMode = frameworkRuntime.debug.cursor;
 
 function numberConfig(config, key, fallback) {
@@ -161,7 +161,7 @@ function generateBezierPath(x0, y0, x1, y1, steps, cursorConfig = {}) {
   const angle = Math.atan2(y1 - y0, x1 - x0);
   const perpAngle = angle + Math.PI / 2;
 
-  // Asymmetric control points — real hands don't make symmetric arcs
+  // Asymmetric control points - real hands don't make symmetric arcs
   const bias1 = (Math.random() - 0.5) * 2; // -1 to 1
   const bias2 = (Math.random() - 0.5) * 2;
   const cp1x =
@@ -185,14 +185,14 @@ function generateBezierPath(x0, y0, x1, y1, steps, cursorConfig = {}) {
   const points = [];
 
   for (let i = 1; i <= numSteps; i++) {
-    // Apply ease-in-out to t — cursor accelerates then decelerates
+    // Apply ease-in-out to t - cursor accelerates then decelerates
     const linearT = i / numSteps;
     const t = easeInOut(linearT);
 
     let px = bezierPoint(t, x0, cp1x, cp2x, x1);
     let py = bezierPoint(t, y0, cp1y, cp2y, y1);
 
-    // Micro-jitter (hand tremor) — strongest in the middle of the movement
+    // Micro-jitter (hand tremor) - strongest in the middle of the movement
     // Fades near start and end where hand is steadier
     const jitterStrength =
       Math.sin(linearT * Math.PI) * Math.min(dist * jitterRatio, jitterMaxPx);
@@ -323,11 +323,11 @@ function dispatchMousePath(points, cursorConfig = {}) {
 
       i++;
 
-      // Variable frame timing — occasionally skip a frame for micro-stutter
+      // Variable frame timing - occasionally skip a frame for micro-stutter
       // Real hands don't move at perfectly uniform frame rate
       const stutterChance = numberConfig(cursorConfig, "stutterChance", 0.08);
       if (Math.random() < stutterChance && i < total - 2) {
-        // Double-frame pause (~32ms instead of ~16ms) — simulates hand hesitation
+        // Double-frame pause (~32ms instead of ~16ms) - simulates hand hesitation
         requestAnimationFrame(() => requestAnimationFrame(step));
       } else {
         requestAnimationFrame(step);
@@ -419,7 +419,7 @@ function actionQuerySelectorAllWithin(params) {
   return Array.from(parent.querySelectorAll(params.selector)).map(storeHandle);
 }
 
-// Action: dom.queryAllInfo — single-call querySelectorAll + handles + element info
+// Action: dom.queryAllInfo - single-call querySelectorAll + handles + element info
 function actionQueryAllInfo(params) {
   const els = document.querySelectorAll(params.selector);
   return Array.from(els).map(el => {
@@ -506,7 +506,7 @@ function clickPoint(el) {
 // What a press at (x, y) would hit: { atPoint } or { refusal }.
 function hitAtPoint(el, x, y) {
   // Dispatch on the element physically under the cursor.
-  // If nothing is at the cursor coordinates, abort — element is not truly visible.
+  // If nothing is at the cursor coordinates, abort - element is not truly visible.
   const atPoint = document.elementFromPoint(x, y);
   if (!atPoint) return { refusal: { clicked: false, reason: "nothing-at-point" } };
 
@@ -1030,7 +1030,7 @@ function actionWaitForSelector(params, sendResponse) {
   }, timeout);
 }
 
-// Avoid Check — custom element filtering for human.* commands
+// Avoid Check - custom element filtering for human.* commands
 
 function checkAvoid(el, avoid) {
   if (!avoid) return { avoided: false };
@@ -1081,7 +1081,7 @@ function checkAvoid(el, avoid) {
 // Honeypot / Ghost Element Detection (built-in, always runs)
 
 function checkHoneypot(el) {
-  // SVG elements — not clickable targets
+  // SVG elements - not clickable targets
   const isSvg =
     el.tagName === "svg" || el.tagName === "SVG" || el.closest("svg");
   if (isSvg) return { safe: false, reason: "svg-element" };
@@ -1325,7 +1325,7 @@ async function waitForStableRect(el, config = {}) {
   return { stable: false, rect: previous, reason: "layout-not-stable" };
 }
 
-// Action: human.click — safe click with honeypot detection + bezier movement
+// Action: human.click - safe click with honeypot detection + bezier movement
 
 async function actionHumanClick(params) {
   const el = resolveElement(params);
@@ -1378,7 +1378,7 @@ async function actionHumanClick(params) {
       minDelay + Math.floor(Math.random() * (maxDelay - minDelay + 1));
     await new Promise((r) => setTimeout(r, thinkTime));
 
-    // Element shift detection — did it move during think time?
+    // Element shift detection - did it move during think time?
     const rectAfter = el.getBoundingClientRect();
     if (rectAfter.width === 0 && rectAfter.height === 0)
       return { clicked: false, reason: "element-disappeared" };
@@ -1408,7 +1408,7 @@ async function actionHumanClick(params) {
   return { clicked: false, reason: "element-shifted", detail: "correction-exhausted" };
 }
 
-// Action: human.type — per-character typing with human-like timing
+// Action: human.type - per-character typing with human-like timing
 
 async function actionHumanType(params) {
   const { text, handleId, selector } = params;
@@ -1460,7 +1460,7 @@ async function actionHumanType(params) {
     const token = tokens[i];
 
     if (token.type === "key") {
-      // Special key — dispatch via resolveKey/buildEventProps like actionKeyPress
+      // Special key - dispatch via resolveKey/buildEventProps like actionKeyPress
       const resolved = resolveKey(token.value);
       const props = buildEventProps(resolved);
       target.dispatchEvent(new KeyboardEvent("keydown", props));
@@ -1533,7 +1533,7 @@ async function actionHumanType(params) {
   return { typed: true };
 }
 
-// Action: human.scroll — natural scrolling with optional back-scroll
+// Action: human.scroll - natural scrolling with optional back-scroll
 
 function findDefaultScrollTarget() {
   const root = document.scrollingElement;
@@ -1681,7 +1681,7 @@ async function actionHumanScroll(params) {
   return { scrolled, amount: scrolled ? actualAmount : 0 };
 }
 
-// Action: dom.batchQuery — perform multiple selector checks in one go
+// Action: dom.batchQuery - perform multiple selector checks in one go
 function actionBatchQuery(params) {
   const { selectors = [] } = params;
   const results = {};
@@ -1692,7 +1692,7 @@ function actionBatchQuery(params) {
   return results;
 }
 
-// Action: human.clearInput — focus + select-all + delete with human timing
+// Action: human.clearInput - focus + select-all + delete with human timing
 
 async function actionHumanClearInput(params) {
   // Use human.click to focus (gets honeypot + avoid checks)
@@ -2031,7 +2031,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return;
       }
       case "dom.discoverElements": {
-        // CSP-safe element discovery — no eval needed
+        // CSP-safe element discovery - no eval needed
         const results = [];
         const seen = new Set();
         const vw = window.innerWidth;
@@ -2150,7 +2150,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ result: { debug: debugMode } });
         return;
 
-      // Human commands — safe, human-like actions with timing + detection
+      // Human commands - safe, human-like actions with timing + detection
       case "human.click":
         actionHumanClick(params)
           .then((r) => {

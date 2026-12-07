@@ -1,5 +1,5 @@
 
-// BridgeKeyboard — keyboard wrapper over dom.key* commands
+// BridgeKeyboard - keyboard wrapper over dom.key* commands
 
 
 class BridgeKeyboard {

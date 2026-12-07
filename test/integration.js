@@ -125,16 +125,16 @@ async function main() {
   const listedTabs = await page.listTabs();
   assert('AgentPage.listTabs alias returns tabs', Array.isArray(listedTabs) && listedTabs.length > 0, JSON.stringify(listedTabs));
 
-  // .tabs — list tabs
+  // .tabs - list tabs
   let out = await cli('.tabs');
   assert('.tabs lists open tabs', out.includes(FIXTURE_HOST) && out.trim().endsWith('OK'), out);
 
-  // discover — find interactive elements
+  // discover - find interactive elements
   out = await cli('discover');
   assert('discover finds elements', out.includes('elements') || out.includes('[link]'), out);
   assert('discover returns handleIds', out.includes('el_'), out);
 
-  // q — query selector
+  // q - query selector
   out = await cli('q h1');
   assert('q h1 finds heading', out.includes('1 match') && out.includes('el_'), out);
 
@@ -158,15 +158,15 @@ async function main() {
   out = await cli('html');
   assert('html returns page HTML', out.includes('Human Browser Test Page'), out);
 
-  // box — bounding box
+  // box - bounding box
   out = await cli('box h1');
   assert('box returns bounding box', out.includes('"x"') && out.includes('"y"'), out);
 
-  // ss — screenshot
+  // ss - screenshot
   out = await cli('ss');
   assert('screenshot saves file', out.includes('screenshot') && out.includes('.png'), out);
 
-  // go — navigate
+  // go - navigate
   out = await cli(`go ${FIXTURE_HOST}/fixtures.html`);
   assert('go navigates to URL', out.includes('tabs.navigate') && out.includes(`OK: loaded ${FIXTURE_URL}`), out);
 
@@ -177,7 +177,7 @@ async function main() {
   // Wait for reload
   await new Promise((r) => setTimeout(r, 2000));
 
-  // discover after reload — confirms content script re-injects
+  // discover after reload - confirms content script re-injects
   out = await cli('discover');
   assert('discover works after reload', out.includes('elements') || out.includes('[link]'), out);
 
